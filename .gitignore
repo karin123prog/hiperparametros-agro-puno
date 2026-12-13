@@ -1,0 +1,15 @@
+# Microdatos originales del INEI (pesados; se descargan siguiendo el README)
+datos/
+
+# R y Positron
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+.positron/
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
