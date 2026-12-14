@@ -1,0 +1,14 @@
+﻿"modulo","archivo","filtrado_puno","filas_total","filas_puno","n_variables","completas","pocos_nulos","revisar","muchos_nulos"
+"modulo_1","Enaho01-2025-100.sav",TRUE,44599,1949,336,37,0,91,208
+"modulo_2","ENAHO_TABLA_CIUO_88.sav",FALSE,5195,5195,6,6,0,0,0
+"modulo_2","ENAHO_TABLA_CNO_2015.sav",FALSE,473,473,2,2,0,0,0
+"modulo_2","Enaho01-2025-200.sav",TRUE,115145,3129,40,15,9,1,15
+"modulo_22","ENAHO_TABLA_AGROPECUARIO.sav",FALSE,372,372,4,4,0,0,0
+"modulo_22","Enaho02-2025-2000.sav",TRUE,12489,670,25,15,0,10,0
+"modulo_22","Enaho02-2025-2000A.sav",TRUE,22369,1172,29,28,0,1,0
+"modulo_22","Enaho02-2025-2100.sav",TRUE,71593,1808,36,15,0,20,1
+"modulo_25","ENAHO_TABLA_AGROPECUARIO.sav",FALSE,372,372,4,4,0,0,0
+"modulo_25","Enaho02-2025-2400.sav",TRUE,10399,381,28,28,0,0,0
+"modulo_3","Enaho01A-2025-300.sav",TRUE,104446,2917,495,21,15,30,429
+"modulo_34","Sumaria-2025-12g.sav",TRUE,33702,1079,239,239,0,0,0
+"modulo_34","Sumaria-2025.sav",TRUE,33702,1079,161,161,0,0,0
