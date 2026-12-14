@@ -232,6 +232,28 @@ if (HACER_ANIDADA) {
   write_excel_csv(anidada, "resultados/validacion_anidada.csv")
 }
 
+# --- 7b. Guardar métricas (para las figuras tipo diapositiva del script 05) ----
+metricas_todas <- bind_rows(
+  metricas_de(r_malla$res)   |> mutate(metodo = "Malla 5x5"),
+  metricas_de(r_aleat$res)   |> mutate(metodo = "Aleatoria"),
+  metricas_de(r_bayes$res)   |> mutate(metodo = "Bayesiana"),
+  metricas_de(r_carrera$res) |> mutate(metodo = "Carreras ANOVA")) |>
+  select(metodo, learn_rate, tree_depth, .metric, mean, n, std_err, .config, any_of(".iter"))
+write_excel_csv(metricas_todas, "resultados/metricas_busquedas.csv")
+
+por_pliegue <- bind_rows(
+  collect_metrics(r_malla$res, summarize = FALSE) |> mutate(metodo = "Malla 5x5"),
+  collect_metrics(r_aleat$res, summarize = FALSE) |> mutate(metodo = "Aleatoria"),
+  collect_metrics(r_carrera$res, summarize = FALSE, all_configs = TRUE) |> mutate(metodo = "Carreras ANOVA")) |>
+  filter(.metric == "rmse") |>
+  select(metodo, pliegue = id, learn_rate, tree_depth, rmse = .estimate, .config)
+write_excel_csv(por_pliegue, "resultados/metricas_por_pliegue.csv")
+
+if (HACER_ANIDADA) {
+  write_excel_csv(tibble(pliegue_externo = seq_along(rmse_ext), rmse = rmse_ext),
+                  "resultados/anidada_por_pliegue.csv")
+}
+
 # --- 8. Figuras -----------------------------------------------------------------
 cat("\nGenerando figuras...\n")
 
@@ -301,6 +323,7 @@ g12 <- ggplot(filter(tabla, !is.na(tree_depth)),
   geom_point(size = 4, color = "#2a7f62") +
   geom_text(vjust = -1, size = 3.5) +
   scale_y_continuous(expand = expansion(mult = 0.2)) +
+  scale_x_continuous(expand = expansion(mult = 0.15)) +
   labs(title = "Costo vs. calidad de cada búsqueda",
        x = "Tiempo de cómputo (segundos)", y = "Mejor RMSE (CV)") + tema
 guardar(g12, "12_tiempo_vs_error.png")
