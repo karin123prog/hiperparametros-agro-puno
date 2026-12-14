@@ -1,0 +1,4 @@
+﻿"estimacion","rmse","desv_est"
+"Mejor RMSE de la malla (optimista)",0.8381,NA
+"Validación anidada (honesta)",0.8421,0.0657
+"Prueba 2025 (modelo final de malla)",0.7716,NA
